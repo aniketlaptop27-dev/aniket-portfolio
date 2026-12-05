@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aniket Durve – Full-Stack Developer · DevOps &amp; Cloud</title>
+<meta name="description" content="Aniket Durve is a final-year IT engineering student in Pune who builds full-stack web apps and the CI pipelines, tests and packaging that ship them.">
+<meta name="author" content="Aniket Durve">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aniket Durve – Full-Stack Developer · DevOps &amp; Cloud">
+<meta property="og:description" content="Full-stack apps, and the pipelines that ship them. Projects, experience and resume.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Geist"; src: url(assets/fonts/Geist-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url(assets/fonts/Geist-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url(assets/fonts/Geist-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(assets/fonts/GeistMono-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #F6F4EF; --surface: #FFFFFF; --ink: #1B1B1F; --muted: #5F5F68; --faint: #8C887F;
+  --accent: #C2410C; --accent-2: #2F5D50; --rule: #E2DCD0; --chip: #EEEAE1;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --wrap: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141413; --surface: #1C1B19; --ink: #EDEAE3; --muted: #A6A29A; --faint: #7D7970;
+          --accent: #E8703C; --accent-2: #86BBA7; --rule: #2E2C28; --chip: #25231F; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 6px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; padding-top: env(safe-area-inset-top); }
+.nav.scrolled { border-bottom-color: var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.brand { font-family: var(--serif); font-size: 24px; text-decoration: none; letter-spacing: -0.2px; }
+.brand em { color: var(--accent); }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.nav ul a { text-decoration: none; color: var(--muted); transition: color .15s; }
+.nav ul a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/1 var(--sans); text-decoration: none; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); transition: transform .15s, background .15s, color .15s; cursor: pointer; }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.small { padding: 9px 14px; font-size: 14px; }
+.btn svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .nav ul { display: none; } }
+
+/* Section scaffolding */
+section { padding: 96px 0; border-top: 1px solid var(--rule); }
+.label { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--faint); display: flex; gap: 12px; align-items: baseline; margin-bottom: 20px; }
+.label b { color: var(--accent); font-weight: 400; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.8px; margin: 0 0 48px; text-wrap: balance; }
+h2 em, h1 em { color: var(--accent); }
+
+/* Hero */
+.hero { padding-block: 88px 72px; border-top: 0; }
+.status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); border: 1px solid var(--rule); padding: 6px 14px 6px 10px; border-radius: 999px; margin-bottom: 36px; background: var(--surface); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 22%, transparent); }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 9vw, 112px); line-height: .96; letter-spacing: -2px; margin: 0; max-width: 13ch; text-wrap: balance; }
+.lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 58ch; margin: 32px 0 40px; }
+.lede strong { color: var(--ink); font-weight: 500; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80px; border-top: 1px solid var(--rule); }
+.stat { padding: 24px 24px 0 0; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
+.stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1; color: var(--accent); }
+.stat span { display: block; font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 24px; }
+}
+
+/* Work */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: border-color .2s, transform .2s; }
+.project:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); }
+.project.feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.shot { background: var(--chip); padding: 20px 20px 0; display: flex; align-items: flex-end; overflow: hidden; }
+.shot img { border-radius: 10px 10px 0 0; box-shadow: 0 -1px 0 var(--rule), 0 20px 40px -20px rgba(0,0,0,.35); width: 100%; height: auto; aspect-ratio: auto; }
+.feature .shot { padding: 40px 0 0 40px; order: 2; align-items: center; }
+.feature .shot img { border-radius: 10px 0 0 10px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.35); }
+.body { padding: 28px 28px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; min-width: 0; }
+.feature .body { padding: 40px; }
+.meta { font-family: var(--mono); font-size: 12.5px; color: var(--faint); display: flex; gap: 10px; flex-wrap: wrap; }
+.meta .no { color: var(--accent); }
+.project h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.05; margin: 0; letter-spacing: -0.3px; }
+.feature h3 { font-size: 44px; }
+.project p { margin: 0; color: var(--muted); }
+.project ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; display: grid; gap: 6px; }
+.project li::marker { color: var(--accent); }
+.project li strong { color: var(--ink); font-weight: 500; }
+.project .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 0; }
+.project .tags li { font-family: var(--mono); font-size: 12px; background: var(--chip); color: var(--muted); padding: 4px 9px; border-radius: 6px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px; }
+.mark { width: 64px; height: 64px; border-radius: 16px; }
+.textcard .body { padding-top: 32px; }
+@media (max-width: 900px) {
+  .project.feature { grid-template-columns: 1fr; }
+  .feature .shot { order: 0; padding: 20px 20px 0; }
+  .feature .shot img { border-radius: 10px 10px 0 0; }
+  .feature .body { padding: 28px; }
+  .feature h3 { font-size: 36px; }
+}
+@media (max-width: 700px) { .projects { grid-template-columns: 1fr; } }
+
+/* Experience */
+.role { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; }
+.role .when { font-family: var(--mono); font-size: 13.5px; color: var(--faint); line-height: 1.8; }
+.role .when strong { display: block; font-family: var(--sans); font-size: 17px; color: var(--ink); font-weight: 500; }
+.role h3 { font-family: var(--serif); font-weight: 400; font-size: 36px; margin: 0 0 18px; line-height: 1.05; }
+.role h3 span { color: var(--muted); }
+.role ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.role li { padding-left: 28px; position: relative; color: var(--muted); }
+.role li::before { content: ""; position: absolute; left: 0; top: .78em; width: 14px; height: 1px; background: var(--accent); }
+.role li strong { color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) { .role { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.skill { padding: 24px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.skill h3 { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--accent); margin: 0 0 12px; letter-spacing: .03em; }
+.skill p { margin: 0; font-size: 16px; line-height: 1.7; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; }
+.about .prose p { margin: 0 0 18px; font-size: 19px; color: var(--muted); max-width: 60ch; }
+.about .prose p:first-child { font-family: var(--serif); font-size: 30px; line-height: 1.25; color: var(--ink); }
+.facts { display: grid; gap: 28px; align-content: start; }
+.fact h3 { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--faint); margin: 0 0 10px; letter-spacing: .03em; }
+.fact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fact li { border-bottom: 1px solid var(--rule); padding-bottom: 10px; font-size: 16px; }
+.fact li span { display: block; color: var(--muted); font-size: 14.5px; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Contact */
+.contact h2 { font-size: clamp(48px, 9vw, 104px); max-width: 12ch; margin-bottom: 32px; }
+.email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 40px; }
+.email a { font-family: var(--serif); font-size: clamp(26px, 4vw, 40px); text-decoration: none; border-bottom: 1px solid var(--accent); line-height: 1.2; word-break: break-all; }
+.email a:hover { color: var(--accent); }
+.copy { font: 500 13px var(--mono); color: var(--muted); background: var(--chip); border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.copy:hover { color: var(--ink); }
+
+footer { border-top: 1px solid var(--rule); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--faint); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Aniket Durve, home">Aniket <em>Durve</em></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn small" href="assets/Aniket_Durve_Resume.pdf" target="_blank" rel="noopener">Resume
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap hero" id="top">
+  <div class="status"><span class="dot" aria-hidden="true"></span>Open to full-stack and DevOps roles · Graduating 2027</div>
+  <h1>I build <span style="white-space:nowrap">full-stack</span> apps, and the <em>pipelines</em> that ship them.</h1>
+  <p class="lede">I'm <strong>Aniket Durve</strong>, a final-year IT engineering student in Pune. I work across React, Next.js and Node.js, and I care about the parts many projects skip: tests, CI, packaging and clear documentation.</p>
+  <div class="cta">
+    <a class="btn" href="#work">See my work</a>
+    <a class="btn ghost" href="assets/Aniket_Durve_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><b>96</b><span>automated tests run in CI on every push</span></div>
+    <div class="stat"><b>49</b><span>narrated lesson videos from my own pipeline</span></div>
+    <div class="stat"><b>120</b><span>poses matched live by on-device AI</span></div>
+    <div class="stat"><b>7</b><span>AI agent teams that plan, critique and build</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="label"><b>01</b> Selected work</div>
+    <h2>Things I've <em>built</em> and shipped.</h2>
+
+    <div class="projects">
+      <article class="project feature reveal">
+        <div class="shot"><img src="assets/img/devops-academy.webp" width="1360" height="860" alt="DevOps Academy dashboard showing study streak, course progress and recent activity" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="no">01</span><span>Full-stack · DevOps</span><span>2026</span></div>
+          <h3>DevOps Academy</h3>
+          <p>A self-hosted platform for learning DevOps from zero: courses, a 30-day challenge, a simulated terminal playground, labs, graded quizzes and an AI mentor.</p>
+          <ul>
+            <li>A <strong>GitHub Actions pipeline</strong> lints, type-checks, runs <strong>96 tests</strong>, builds and audits dependencies on every push.</li>
+            <li>Quiz answers and playground solutions are <strong>graded on the server</strong>; a TypeScript simulator replays every command safely.</li>
+            <li><strong>49 narrated videos</strong> generated by a Python pipeline (text-to-speech, Playwright slides, FFmpeg, captions).</li>
+            <li>Ships as a <strong>one-click Windows app</strong> through a small Go launcher.</li>
+          </ul>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>SQLite</li><li>Gemini API</li><li>Vitest</li><li>GitHub Actions</li><li>Go</li></ul>
+          <div class="links">
+            <a class="btn small" href="https://github.com/aniketlaptop27-dev/devops-academy" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn small ghost" href="https://github.com/aniketlaptop27-dev/devops-academy/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="shot"><img src="assets/img/crewflow.webp" width="1400" height="875" alt="Crewflow running a research team of AI agents shown as a live graph" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="no">02</span><span>AI · Frontend</span></div>
+          <h3>Crewflow</h3>
+          <p>Hand a whole job to a team of AI agents and watch them work. A planner splits the task, specialists run in parallel, and a critic sends weak work back before you approve the result.</p>
+          <ul>
+            <li><strong>7 ready-made teams</strong>, from landing pages to research reports, shown on a live graph.</li>
+            <li>Runs <strong>entirely in the browser</strong> with Claude, Gemini or OpenRouter, plus a free demo mode.</li>
+          </ul>
+          <ul class="tags"><li>React</li><li>Vite</li><li>React Flow</li><li>LLM APIs</li></ul>
+          <div class="links"><a class="btn small" href="https://github.com/aniketlaptop27-dev/crewflow" target="_blank" rel="noopener">View on GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="shot"><img src="assets/img/clipmaster.webp" width="1400" height="941" alt="ClipMaster settings for turning a YouTube video into vertical clips" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="no">03</span><span>Python · Video · AI</span></div>
+          <h3>ClipMaster</h3>
+          <p>Paste a long YouTube video and get vertical 9:16 highlight clips with captions, ready for Shorts and Reels. Everything runs on your own PC.</p>
+          <ul>
+            <li>Transcribes with <strong>faster-whisper</strong>; Gemini picks self-contained moments, with an offline fallback.</li>
+            <li>An OpenCV crop <strong>follows faces and motion</strong>, and captions highlight each spoken word.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>faster-whisper</li><li>FFmpeg</li><li>Gradio</li></ul>
+          <div class="links"><a class="btn small" href="https://github.com/aniketlaptop27-dev/ClipMaster" target="_blank" rel="noopener">View on GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="project textcard reveal">
+        <div class="body">
+          <img class="mark" src="assets/img/posekaro-icon.webp" width="64" height="64" alt="" loading="lazy">
+          <div class="meta"><span class="no">04</span><span>Mobile · On-device AI</span></div>
+          <h3>PoseKaro</h3>
+          <p>An offline Android camera that floats a reference pose over the live view, then uses on-device pose detection to score the match, coach you and take the photo when you nail it.</p>
+          <ul>
+            <li><strong>120 built-in poses</strong>, or use any photo from your gallery.</li>
+            <li>APK built and released automatically by <strong>GitHub Actions</strong>.</li>
+          </ul>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Google ML Kit</li><li>GitHub Actions</li></ul>
+          <div class="links">
+            <a class="btn small" href="https://github.com/aniketlaptop27-dev/posekaro" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn small ghost" href="https://github.com/aniketlaptop27-dev/posekaro/releases/latest" target="_blank" rel="noopener">Download APK</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project textcard reveal">
+        <div class="body">
+          <div class="meta"><span class="no">05</span><span>AI · Privacy-first</span></div>
+          <h3>Coach AI</h3>
+          <p>A sales coaching platform that runs language models on the user's own device for sales analysis and script generation, so sensitive customer conversations never leave the machine.</p>
+          <ul>
+            <li>Responsive React and Tailwind interface with serverless API routes.</li>
+            <li>Deployed on <strong>Vercel</strong>.</li>
+          </ul>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>On-device LLMs</li><li>Vercel</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="label"><b>02</b> Experience</div>
+    <h2>Where I've <em>worked</em>.</h2>
+    <div class="role reveal">
+      <div class="when"><strong>NV Analytical Solutions</strong>Jan 2026 – Feb 2026<br>Chinchwad, Pune</div>
+      <div>
+        <h3>Web Development Intern <span>· CourseCraft AI</span></h3>
+        <ul>
+          <li>Built <strong>Gatekeeper Pro</strong>, the platform's role-based access control: three permission tiers (Admin, Instructor, Student), JWT authentication and protected-route middleware.</li>
+          <li>Integrated <strong>BriefBot NLP</strong>, which uses the Gemini API to summarize long course content for students.</li>
+          <li>Developed the <strong>SmartQuiz Engine</strong> (randomized questions, timer, real-time state, anti-cheat checks) and a live course progress tracker in React.</li>
+          <li>Tested every module on Chrome, Firefox and Safari and wrote its technical documentation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label"><b>03</b> Skills</div>
+    <h2>The <em>toolkit</em>.</h2>
+    <div class="skills reveal">
+      <div class="skill"><h3>Languages</h3><p>JavaScript, TypeScript, Python, Dart, SQL, HTML, CSS, Go (basic)</p></div>
+      <div class="skill"><h3>Frontend</h3><p>React, Next.js, Angular, Flutter, Tailwind CSS, Vite, React Router, Recharts</p></div>
+      <div class="skill"><h3>Backend &amp; data</h3><p>Node.js, Express.js, REST APIs, JWT, bcrypt, Prisma, MongoDB, Mongoose, SQLite</p></div>
+      <div class="skill"><h3>DevOps &amp; tools</h3><p>Git, GitHub Actions, CI/CD, Vercel, Linux shell, npm, ESLint, Vitest, FFmpeg</p></div>
+      <div class="skill"><h3>AI</h3><p>Gemini API, on-device LLMs, Google ML Kit, faster-whisper, OpenCV, prompt engineering</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="label"><b>04</b> About</div>
+    <div class="about">
+      <div class="prose reveal">
+        <p>I like taking an idea all the way to something a person can download, open and use.</p>
+        <p>Most of my projects start with a problem I actually had: learning DevOps without a clear path, recreating a photo pose, or cutting a long video into clips by hand. I build the app, then the parts around it: tests, a CI pipeline, a release people can install, and a README that explains it properly.</p>
+        <p>Right now I'm going deeper into DevOps and cloud: CI/CD, containers and infrastructure as code. I'm looking for a team where I can own work from the first commit to production.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact">
+          <h3>Education</h3>
+          <ul><li>B.E. Information Technology<span>Dr. D. Y. Patil Institute of Technology, Pimpri, Pune · SPPU · 2023 – 2027</span></li></ul>
+        </div>
+        <div class="fact">
+          <h3>Hackathons</h3>
+          <ul>
+            <li>ZION Hash-It-Out<span>DIT Pimpri, Mar 2026 · built an SHG Marketplace for Self Help Groups</span></li>
+            <li>PCU Ideathon 3.0<span>Pimpri Chinchwad University, Mar 2026 · 24-hour national-level challenge</span></li>
+          </ul>
+        </div>
+        <div class="fact">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Introduction to Generative AI and Agents<span>Microsoft Learn, 2026</span></li>
+            <li>Claude 101 · AI Fluency: Framework &amp; Foundations<span>Anthropic</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label"><b>05</b> Contact</div>
+    <h2>Let's build something <em>together</em>.</h2>
+    <div class="email">
+      <a href="mailto:ianiketdurve@gmail.com">ianiketdurve@gmail.com</a>
+      <button class="copy" type="button" data-copy="ianiketdurve@gmail.com">Copy</button>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://www.linkedin.com/in/aniket-durve-b54336290/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/aniketlaptop27-dev" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="assets/Aniket_Durve_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Aniket Durve · Pune, India</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
+    setTimeout(() => btn.textContent = 'Copy', 1800);
+  }));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>
